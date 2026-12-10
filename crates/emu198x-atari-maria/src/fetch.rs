@@ -1,6 +1,8 @@
 //! Resumable display-list byte consumption, clocked in native oscillator periods.
 //!
-//! Timing evidence: the qualified traces in the docs repository's
+//! Timing evidence: the GCC1702B MARIA Chip Acceptance Specification (General
+//! Computer Company, 21 March 1984), the Atari 7800 Software Guide (Atari),
+//! and the qualified traces in the docs repository's
 //! `plans/2026-10-10-maria-fetch-traces/`. These stages do not themselves
 //! schedule raster startup, descriptor handoff or HALT/NMI; `dma.rs` drives
 //! them and owns the `Startup` phase and the HALT and NMI lines.
