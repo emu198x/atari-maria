@@ -124,7 +124,7 @@ const PAL_LINES: u16 = 313;
 /// First scanline MARIA attempts to display.
 ///
 /// Not an approximation, though this said it was for a long time.
-/// `reference/by-system/atari-7800/atari-7800-reference.md` §3 gives the
+/// The 7800 Software Guide (Atari), in its display timing section, gives the
 /// raster budget outright: 262 per frame, "MARIA attempts display" on rasters
 /// **16-258**, and 41-232 is the 192-line band "visible on all televisions".
 ///
