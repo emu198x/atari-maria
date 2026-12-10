@@ -1,9 +1,9 @@
 //! Resumable display-list byte consumption, clocked in native oscillator periods.
 //!
-//! Timing evidence: `reference/by-system/atari-7800/maria-dma-timing-evidence.md`
-//! and the qualified traces in the docs repository's
-//! `plans/2026-10-10-maria-fetch-traces/`. These stages do not schedule raster
-//! startup, descriptor handoff or HALT/NMI yet.
+//! Timing evidence: the qualified traces in the docs repository's
+//! `plans/2026-10-10-maria-fetch-traces/`. These stages do not themselves
+//! schedule raster startup, descriptor handoff or HALT/NMI; `dma.rs` drives
+//! them and owns the `Startup` phase and the HALT and NMI lines.
 
 use serde::{Deserialize, Serialize};
 

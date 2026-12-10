@@ -150,9 +150,9 @@ const CTRL_KANGAROO: u8 = 0x04;
 /// NTSC or PAL region selection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum MariaRegion {
-    /// NTSC: 263 lines per frame, ~192 visible.
+    /// NTSC: 263 lines per frame, 240 in the framebuffer.
     Ntsc,
-    /// PAL: 313 lines per frame, ~240 visible.
+    /// PAL: 313 lines per frame, 288 in the framebuffer.
     Pal,
 }
 
@@ -168,7 +168,9 @@ impl MariaRegion {
 
     /// Scan lines a set displays, which is what the framebuffer holds.
     ///
-    /// Per `knowledge/decisions/the-framebuffer-is-the-sets-window.md`. One
+    /// Per
+    /// <https://github.com/emu198x/emu198x/blob/main/decisions/the-framebuffer-is-the-sets-window.md>.
+    /// One
     /// height cannot serve both regions: 288 lines on NTSC is a fifth more
     /// raster than a set shows, which is what this used to emit.
     #[must_use]
