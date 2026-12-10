@@ -128,6 +128,11 @@ These are places where I don't know that the crate is right.
 - **MEN and reset transitions in the clock divider.** `tick_clock` says it does
   not model them.
 
+## Notes
+
+- [MARIA display lists, `CTRL` and the register surface](https://github.com/emu198x/atari-maria/blob/main/notes/maria.md):
+  how the crate models the hardware, with the sources behind it.
+
 ## Reporting a difference from real hardware
 
 Open an issue on
