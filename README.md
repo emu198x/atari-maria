@@ -94,9 +94,9 @@ Every Emu198x chip shares one issue tracker, in the
 where this chip's issues carry the `chip:atari-maria` label. This list was
 last checked against it on 10 December 2026.
 
-No open issue records a known difference from real hardware. Five open issues
+No open issue records a known difference from real hardware. Four open issues
 record behaviour that has not been qualified against hardware. They are under
-Uncertainties.
+Uncertainties, with one closed issue on colour.
 
 ## Uncertainties
 
@@ -124,7 +124,8 @@ These are places where I don't know that the crate is right.
 - **Colour.** The 16 luminance levels and the equal hue steps come from the
   sources. Where hue 1 sits and how strong the colours are do not: the values
   are where established 7800 palettes put them. The PAL hues are a further
-  estimate, NTSC's one step later.
+  estimate, NTSC's one step later. Games recoloured for their PAL releases
+  mostly match it. The issue is closed pending more evidence.
   ([emu198x#2860](https://github.com/emu198x/emu198x/issues/2860))
 
 ## Not modelled
