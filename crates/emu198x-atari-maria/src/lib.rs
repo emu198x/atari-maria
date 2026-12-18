@@ -494,7 +494,7 @@ impl Maria {
         } else {
             colour
         };
-        palette[usize::from(colour >> 1)]
+        palette[usize::from(colour)]
     }
 
     fn fill_framebuffer_row(&mut self, y: usize) {
@@ -592,7 +592,7 @@ mod tests {
         };
         assert_eq!(
             first_colours(&native),
-            [NTSC_PALETTE[0], NTSC_PALETTE[0], NTSC_PALETTE[0x66 >> 1]]
+            [NTSC_PALETTE[0], NTSC_PALETTE[0], NTSC_PALETTE[0x66]]
         );
     }
 
@@ -808,12 +808,12 @@ mod tests {
             assert!(
                 maria.framebuffer[first..first + width]
                     .iter()
-                    .all(|&p| p == palette[0x4e >> 1])
+                    .all(|&p| p == palette[0x4e])
             );
             assert!(
                 maria.framebuffer[first + width..first + 2 * width]
                     .iter()
-                    .all(|&p| p == palette[0x8a >> 1])
+                    .all(|&p| p == palette[0x8a])
             );
         }
     }
@@ -837,7 +837,7 @@ mod tests {
                         let width = region.framebuffer_width() as usize;
                         let start = region.border_top() as usize * width;
                         let left = region.border_left() as usize;
-                        let background = palette[if kill == 0 { 0x6e >> 1 } else { 0x0e >> 1 }];
+                        let background = palette[if kill == 0 { 0x6e } else { 0x0e }];
                         let expected_border = if border == 0 { palette[0] } else { background };
                         let row = &maria.framebuffer[start..start + width];
                         assert!(row[..left].iter().all(|&p| p == expected_border));
@@ -900,7 +900,7 @@ mod tests {
             assert!(
                 maria.framebuffer[row * width..(row + 1) * width]
                     .iter()
-                    .all(|&p| p == PAL_PALETTE[usize::from(colour >> 1)])
+                    .all(|&p| p == PAL_PALETTE[usize::from(colour)])
             );
         }
     }
@@ -938,7 +938,7 @@ mod tests {
 
         // Every pixel of the active region on the first active row should be
         // the background colour. BC is clear, so the side borders stay black.
-        let bg_argb = NTSC_PALETTE[(0x0E >> 1) as usize];
+        let bg_argb = NTSC_PALETTE[0x0E];
         let row_start = maria.region.border_top() as usize
             * maria.region.framebuffer_width() as usize
             + maria.region.border_left() as usize;
@@ -985,8 +985,8 @@ mod tests {
         }
         bus.line(&mut maria, &mut |addr| mem[addr as usize]);
 
-        let bg_argb = NTSC_PALETTE[(0x0E >> 1) as usize];
-        let fg_argb = NTSC_PALETTE[(0x66 >> 1) as usize]; // palette 0, colour 3
+        let bg_argb = NTSC_PALETTE[0x0E];
+        let fg_argb = NTSC_PALETTE[0x66]; // palette 0, colour 3
 
         // The first graphics appear on raster 18 after descriptor prefetch. First two
         // framebuffer pixels of the active row (one 160A pixel = 2 FB

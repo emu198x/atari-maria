@@ -27,7 +27,8 @@ draw. The crate models it as a standalone chip on its native oscillator clock:
   interrupt controller.
 - **Graphics:** the 160A, 160B and 320A-D modes, line RAM, read and write
   modes, Kangaroo mode, character width, border control and colour kill.
-- **Palettes:** NTSC and PAL colour tables.
+- **Palettes:** NTSC and PAL tables of all 256 colour register values,
+  built from a model of the video output.
 
 The crate owns no bus. The machine drives MARIA's input pins, supplies a byte
 each time `dma_read_pending()` says one is due, and reads the address, HALT
@@ -82,7 +83,7 @@ the chip, so these are comparisons with another implementation.
 | Line RAM and raster playback | Atari7800_MiSTer 29aaacb, its `line_ram` |
 | CPU clock divider | The GCC1702B page 29 named in the source, and phase traces recorded in the docs repository |
 | Interrupts and NMI (300 traces, 32,832 cases) | A replay of a circuit recovered from an archived MARIA layout. The data notes say these are not physical pin captures |
-| Palettes | No source is named |
+| Palettes | The luminance ladder and hue steps in the GCC1702B specification and the 1984 and 1986 schematics. Hue 1's angle and the colour strength are fitted, not sourced |
 
 No test here compares the crate with a recording from a real 7800.
 
@@ -93,7 +94,7 @@ Every Emu198x chip shares one issue tracker, in the
 where this chip's issues carry the `chip:atari-maria` label. This list was
 last checked against it on 10 December 2026.
 
-No open issue records a known difference from real hardware. Four open issues
+No open issue records a known difference from real hardware. Five open issues
 record behaviour that has not been qualified against hardware. They are under
 Uncertainties.
 
@@ -120,6 +121,11 @@ These are places where I don't know that the crate is right.
   The source says PAL placement is "still a guess": the reference is an NTSC
   document, and MAME's PAL numbers describe a different display list.
   ([emu198x#2533](https://github.com/emu198x/emu198x/issues/2533))
+- **Colour.** The 16 luminance levels and the equal hue steps come from the
+  sources. Where hue 1 sits and how strong the colours are do not: the values
+  are where established 7800 palettes put them. The PAL hues are a further
+  estimate, NTSC's one step later.
+  ([emu198x#2860](https://github.com/emu198x/emu198x/issues/2860))
 
 ## Not modelled
 
