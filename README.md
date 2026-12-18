@@ -92,9 +92,9 @@ No test here compares the crate with a recording from a real 7800.
 Every Emu198x chip shares one issue tracker, in the
 [emulator's repository](https://github.com/emu198x/emu198x/issues?q=is%3Aissue%20is%3Aopen%20label%3Achip%3Aatari-maria),
 where this chip's issues carry the `chip:atari-maria` label. This list was
-last checked against it on 10 December 2026.
+last checked against it on 18 December 2026.
 
-No open issue records a known difference from real hardware. Four open issues
+No open issue records a known difference from real hardware. Five open issues
 record behaviour that has not been qualified against hardware. They are under
 Uncertainties, with one closed issue on colour.
 
@@ -121,6 +121,10 @@ These are places where I don't know that the crate is right.
   The source says PAL placement is "still a guess": the reference is an NTSC
   document, and MAME's PAL numbers describe a different display list.
   ([emu198x#2533](https://github.com/emu198x/emu198x/issues/2533))
+- **How many lines an NTSC frame has.** The crate uses 263, but its own
+  comment quotes the 7800 software guide's 262 rasters a frame, and nothing
+  says which is right. If 262 is, every NTSC frame runs about 0.4% slow.
+  ([emu198x#2667](https://github.com/emu198x/emu198x/issues/2667))
 - **Colour.** The 16 luminance levels and the equal hue steps come from the
   sources. Where hue 1 sits and how strong the colours are do not: the values
   are where established 7800 palettes put them. The PAL hues are a further
