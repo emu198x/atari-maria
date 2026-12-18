@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0](https://github.com/emu198x/atari-maria/compare/emu198x-atari-maria-v0.1.2...emu198x-atari-maria-v0.2.0) - 2026-12-18
+
+### Added
+
+- [**breaking**] give MARIA all 256 colours
+
 ## [0.1.2] - 2026-11-30
 
 ### Changed
