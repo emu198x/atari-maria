@@ -116,7 +116,13 @@ pub const ACTIVE_HEIGHT: u32 = 240;
 // Internal constants
 // ---------------------------------------------------------------------------
 
-/// NTSC: 263 total scanlines per frame.
+/// NTSC: 263 total scanlines per frame, 0 to 262.
+///
+/// From the vertical timing sheet of Atari's *TIA-MARIA Gate-Level Logic
+/// Diagrams* (1984): `VRESET` decodes line 262 (binary 100000110), and the
+/// counter clears on the increment after it, so line 262 is a whole line.
+/// The 7800 Software Guide says "262 rasters per frame"; the chip's own logic
+/// is preferred here.
 const NTSC_LINES: u16 = 263;
 /// PAL: 313 total scanlines per frame.
 const PAL_LINES: u16 = 313;
@@ -125,7 +131,7 @@ const PAL_LINES: u16 = 313;
 ///
 /// Not an approximation, though this said it was for a long time.
 /// The 7800 Software Guide (Atari), in its display timing section, gives the
-/// raster budget outright: 262 per frame, "MARIA attempts display" on rasters
+/// raster budget: "MARIA attempts display" on rasters
 /// **16-258**, and 41-232 is the 192-line band "visible on all televisions".
 ///
 /// The window this anchors is 240 lines — a set's field — so it runs 16 to
